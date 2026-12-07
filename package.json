@@ -7,6 +7,7 @@
   "homepage": "https://github.com/caowuli/siyuan-copy-markdown",
   "author": "曹乌里",
   "license": "MIT",
+  "packageManager": "pnpm@12.25.1",
   "engines": {
     "node": ">=24.0.0"
   },
