@@ -1,0 +1,13 @@
+{
+    "pluginName": "一键复制 Markdown",
+    "copyDocument": "复制文档正文为 Markdown",
+    "copyDocumentTip": "复制文档正文为 Markdown（Alt+点击：含 # 文档标题）",
+    "copySection": "复制该标题下正文为 Markdown",
+    "copySectionTip": "复制该标题下正文为 Markdown（Alt+点击：含当前标题）",
+    "copyBlock": "复制内部纯净 Markdown",
+    "copyBlockTip": "复制内部纯净 Markdown（Alt+点击：保留引用/标注外框）",
+    "copied": "已复制为 Markdown",
+    "copyEmpty": "没有可复制的内容",
+    "copyFailed": "复制 Markdown 失败",
+    "settingsTitle": "一键复制 Markdown 设置"
+}

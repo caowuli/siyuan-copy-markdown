@@ -1,0 +1,13 @@
+{
+    "pluginName": "Copy Markdown",
+    "copyDocument": "Copy document body as Markdown",
+    "copyDocumentTip": "Copy document body as Markdown (Alt+Click: include # Title)",
+    "copySection": "Copy section body as Markdown",
+    "copySectionTip": "Copy section body as Markdown (Alt+Click: include heading)",
+    "copyBlock": "Copy inner Markdown",
+    "copyBlockTip": "Copy inner Markdown (Alt+Click: keep callout/quote wrapper)",
+    "copied": "Copied as Markdown",
+    "copyEmpty": "Nothing to copy",
+    "copyFailed": "Failed to copy Markdown",
+    "settingsTitle": "Copy Markdown Settings"
+}

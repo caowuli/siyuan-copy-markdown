@@ -1,0 +1,140 @@
+# Copy Markdown (`siyuan-copy-markdown`)
+
+> **Whether you need an entire document, everything under a heading, or the inner text of a callout — hover and get clean Markdown in one click.**
+
+A lightweight productivity plugin for [SiYuan](https://b3log.org/siyuan/). When feeding notes to **AI Assistants / Coding Agents** or sharing excerpts in **Slack / Lark / GitHub / blogs**, skip the nested menus, manual scroll-selection, and post-paste cleanup—paste and go.
+
+| Hover right rail: lightweight button & shortcut tooltip | Click to copy: instant `✓` feedback (~1s reset) |
+| :---: | :---: |
+| ![Hover tooltip](images/hover-tooltip.png) | ![Copied check feedback](images/copied-check.png) |
+
+---
+
+## Why Use It?
+
+Taking notes in SiYuan is effortless, but copying structured content into external tools often hits a few friction points:
+
+- **Too many clicks for a document or block**: The default flow requires locating the block gutter → opening the menu → Copy → Copy as Markdown (or exporting from the top-right menu), which breaks flow when done dozens of times a day.
+- **No native way to copy a heading section**: In SiYuan, headings and the paragraphs beneath them are sibling blocks, so copying a heading only copies **that single line**. Taking an entire section means manually scrolling and selecting—easy to miss lines or over-select in long documents, and folded headings must be expanded first.
+- **Raw Callout exports aren't clean**: Copying a prompt template or excerpt from a Callout often brings along the outer `> [!NOTE]` header, leading `> ` prefixes on every line, `{: id="..."}` attributes, and `((block-id "anchor"))` reference syntax that have to be stripped manually.
+
+**`siyuan-copy-markdown` focuses on two things: effortless triggering (hover & click) and clean output (ready to paste).**
+
+---
+
+## ✨ Highlight 1: Effortless — Three Granularities with `Alt` Modifiers
+
+The editor stays **completely clutter-free** at rest. A subtle button appears on the right outer rail only when your pointer hovers over a target (or glides down the right outer margin).
+
+### 1. Copy Entire Document (Document Title Row)
+- **Default click**: **Body only** (omits the top `# Document Title`).
+- **`Alt + Click`**: Prepends `# Document Title` + full document body (automatically deduplicated if the body already starts with the same H1 title).
+
+![Document level copy](images/doc-title.png)
+
+### 2. Copy a Heading Section (Any `H1–H6`)
+Hover any heading and click to extract everything underneath it down to the next heading of the same or higher level (or the end of its parent container)—no manual scroll-selection required. Even **folded sections** and unloaded portions of long documents are extracted 100% intact.
+
+- **Default click**: **Section body only** (excludes the current heading line itself).
+- **`Alt + Click`**: Includes the **current heading line + all content underneath** (preserving heading levels).
+
+![Heading section copy](images/heading-section.png)
+
+### 3. Copy Callouts & Blockquotes
+The top-right outer rail button appears only on semantically bounded **Callouts** and **Blockquotes**—never cluttering regular paragraphs, lists, or tables, and staying clear of SiYuan's built-in code block copy button.
+
+- **Default click**: **Unwraps the container**, stripping the outermost `> [!NOTE]` header and one layer of outer `> ` prefixes to output clean inner Markdown.
+- **`Alt + Click`**: **Keeps the outer container syntax** (`> [!TYPE]` and `> ` quote prefixes intact).
+
+| Callout (Daylight Theme) | Blockquote (Midnight Theme) |
+| :---: | :---: |
+| ![Callout copy](images/callout-daylight.png) | ![Blockquote copy](images/blockquote-midnight.png) |
+
+---
+
+## 🧹 Highlight 2: Clean Output — Ready to Paste Anywhere
+
+### Before & After: Copying a Prompt Template from a Callout
+
+Suppose you keep a reusable workflow prompt inside a SiYuan Callout:
+
+**Raw Kramdown / uncleaned export:**
+
+```text
+> [!NOTE] 💡 Prompt 模板卡片
+> ### 上下文：
+>
+> 项目文档：((20260101120000-abc1234 "接口设计规范"))
+> {: id="20260101120000-abcdef1" updated="20260101120001"}
+>
+> ### 背景与目标：
+>
+> 请帮我梳理上述规范里的核心改动点。
+```
+
+**Default click result from `siyuan-copy-markdown`:**
+
+```text
+### 上下文：
+项目文档：接口设计规范
+
+### 背景与目标：
+请帮我梳理上述规范里的核心改动点。
+```
+
+> Need to preserve the outer `> [!NOTE]` and `> ` quote formatting (e.g., for GitHub Issues or Callout-compatible editors)? Hold **`Alt + Click`** to keep them intact.
+
+### Built-in Cleaning Rules
+
+- **Auto-unwrap Callout & Blockquote containers**: Strips the outermost `[!TYPE]` header line and one layer of outer `> ` prefix, compacting redundant blank lines after headings inside the block while keeping nested quotes and code blocks intact.
+- **Strip SiYuan IAL attributes & zero-width characters**: Removes `{: id="..." updated="..."}` block/inline attributes and invisible characters without touching content inside code fences or inline code.
+- **Convert block references & embeds to readable text**: Turns `((block-id "anchor"))` into plain anchor text and expands block embeds to their actual content so no dead SiYuan IDs leak out.
+- **Tidy preserved wrappers**: When copying full documents, sections, or keeping Callout wrappers via `Alt + Click`, redundant default icons added by SiYuan export (e.g., `[!note] ✏️` → `[!NOTE]`) are cleaned up while custom titles and emojis remain intact.
+- **Whitespace & Frontmatter normalization**: Omits YAML Frontmatter by default, normalizes line endings, and collapses excess blank lines.
+
+---
+
+## ⌨️ Shortcut Cheat Sheet
+
+One simple rule: **Default click grabs clean inner content; `Alt + Click` includes the outer heading or container wrapper.**
+
+| Granularity | Default Left Click | `Alt + Click` |
+| :--- | :--- | :--- |
+| **Document** | Body only (without `# Document Title`) | `# Document Title` + full body |
+| **Section** | Section body only (without current heading) | Current heading + all section content |
+| **Block (Callout / Blockquote)** | Unwrapped inner Markdown | Preserves outer `> [!TYPE]` & `> ` syntax |
+
+---
+
+## 🔍 Thoughtful UI Details
+
+- **Zero layout shift & zero editor DOM pollution**: Buttons render in a dedicated overlay layer and never inject nodes into `[contenteditable]`—**no text shifting, no dirty document state, and no Undo/Redo pollution**.
+- **First-line optical alignment**: Even for large or multi-line wrapped headings, the button aligns cleanly to the visual center of the first line without obscuring trailing text.
+- **Full environment support**: Works across light/dark themes, edit & read-only modes, split panes, and multiple tabs, leaving zero residue when disabled.
+
+### More Alignment & Layout Details
+
+| Wrapped long heading (aligned to first line) | Folded heading (full copy without expanding) |
+| :---: | :---: |
+| ![Wrapped heading](images/heading-wrapped.png) | ![Folded heading](images/heading-folded.png) |
+
+| Heading inside Callout (inner target priority) | Sticky top clamp while scrolling long Blockquote |
+| :---: | :---: |
+| ![Nested heading in Callout](images/nested-heading.png) | ![Sticky top scroll](images/sticky-top-scroll.png) |
+
+---
+
+## 📦 Installation
+
+- **Option 1: SiYuan Marketplace (Recommended)**  
+  Open `Settings → Marketplace → Plugins` in SiYuan, search for **Copy Markdown** or **一键复制 Markdown**, and click Install & Enable.
+- **Option 2: Manual Installation**  
+  1. Download the latest `package.zip` from [Releases](https://github.com/caowuli/siyuan-copy-markdown/releases).  
+  2. Extract it into `{Your SiYuan Workspace}/data/plugins/siyuan-copy-markdown/`.  
+  3. Restart or reload SiYuan, then enable the plugin under `Settings → Marketplace → Downloaded`.
+
+---
+
+## 📄 License
+
+[MIT](./LICENSE)

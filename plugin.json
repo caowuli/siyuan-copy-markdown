@@ -1,0 +1,45 @@
+{
+  "name": "siyuan-copy-markdown",
+  "author": "曹乌里",
+  "url": "https://github.com/caowuli/siyuan-copy-markdown",
+  "version": "0.1.0",
+  "minAppVersion": "3.8.5",
+  "disabledInPublish": true,
+  "backends": [
+    "windows",
+    "linux",
+    "darwin",
+    "ios",
+    "android",
+    "harmony",
+    "docker"
+  ],
+  "frontends": [
+    "desktop",
+    "mobile",
+    "browser-desktop",
+    "browser-mobile",
+    "desktop-window"
+  ],
+  "displayName": {
+    "default": "Copy Markdown",
+    "zh-CN": "一键复制 Markdown"
+  },
+  "description": {
+    "default": "One-click copy clean Markdown by document, heading section, or block",
+    "zh-CN": "按文档、标题章节或块粒度一键复制干净的 Markdown"
+  },
+  "readme": {
+    "default": "README.md",
+    "zh-CN": "README.zh-CN.md"
+  },
+  "icon": "icon.png",
+  "preview": "preview.png",
+  "keywords": [
+    "markdown",
+    "copy",
+    "export",
+    "复制",
+    "导出"
+  ]
+}

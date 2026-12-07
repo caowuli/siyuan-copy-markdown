@@ -1,0 +1,68 @@
+.scm-overlay-root[data-scm-plugin="siyuan-copy-markdown"] {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+
+    .scm-copy-btn {
+        position: fixed;
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        margin: 0;
+        border: 1px solid var(--b3-border-color, rgba(128, 128, 128, 0.28));
+        border-radius: var(--b3-border-radius, 4px);
+        background-color: var(--b3-theme-surface, rgba(255, 255, 255, 0.92));
+        color: var(--b3-theme-on-surface-light, var(--b3-theme-on-surface, #666));
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        opacity: 0.86;
+        transition:
+            opacity 0.14s ease,
+            color 0.14s ease,
+            border-color 0.14s ease,
+            background-color 0.14s ease,
+            transform 0.1s ease;
+        user-select: none;
+        outline: none;
+
+        &:hover {
+            opacity: 1;
+            color: var(--b3-theme-primary, #4285f4);
+            border-color: var(--b3-theme-primary-light, var(--b3-theme-primary, #4285f4));
+            background-color: var(--b3-theme-background, #fff);
+        }
+
+        &:active {
+            transform: scale(0.94);
+        }
+
+        &--copied,
+        &--copied:hover {
+            opacity: 1;
+            color: var(--b3-card-success-color, #2e7d32);
+            border-color: var(--b3-card-success-color, #2e7d32);
+            background-color: var(--b3-card-success-background, var(--b3-theme-surface, #fff));
+        }
+
+        &--copying {
+            opacity: 0.7;
+            cursor: progress;
+        }
+
+        &--block {
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+        }
+    }
+
+    .scm-copy-btn__icon {
+        width: 14px;
+        height: 14px;
+        display: block;
+        flex-shrink: 0;
+    }
+}
