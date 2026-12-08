@@ -8,7 +8,7 @@
 
 > **Hover any document title, heading, callout, or blockquote and copy clean, paste-ready Markdown in one click.**
 
-A lightweight productivity plugin for [SiYuan](https://b3log.org/siyuan/). When feeding notes to **AI Assistants / Coding Agents** or sharing excerpts in **Slack / Lark / GitHub / blogs**, skip the nested context menus, manual scroll-selection, and post-paste cleanup.
+A lightweight productivity plugin for [SiYuan](https://b3log.org/siyuan/). When feeding notes to **AI Assistants / Coding Agents** or sharing and migrating excerpts to **Obsidian / GitHub / Typora / Slack / Lark**, skip the nested context menus, manual scroll-selection, and post-paste cleanup.
 
 [Features](#features) · [Cleaning Rules](#clean-output-ready-to-paste-anywhere) · [Shortcuts](#shortcut-cheat-sheet) · [Installation](#installation) · [Compatibility & Privacy](#compatibility--privacy) · [Development](#development--contributing)
 
@@ -56,8 +56,8 @@ Hover any heading and click to extract everything underneath it down to the next
 
 The top-right outer rail button appears only on semantically bounded **Callouts** and **Blockquotes**—never cluttering regular paragraphs, lists, or tables, and staying clear of SiYuan's built-in code block copy button.
 
-- **Default click**: **Unwraps the container**, stripping the outermost `> [!NOTE]` header and one layer of outer `> ` prefixes to output clean inner Markdown.
-- **`Alt + Click`**: **Keeps the outer container syntax** (`> [!TYPE]` and `> ` quote prefixes intact).
+- **Default click**: **Unwraps the container**, stripping the outermost `> [!NOTE]` header and one layer of outer `> ` prefixes to output clean inner Markdown (ideal for pasting directly into AI chats or plain-text workflows).
+- **`Alt + Click`**: **Keeps clean container syntax**, preserving `> [!TYPE]` and `> ` quote prefixes while stripping SiYuan IAL attributes and redundant default icons (e.g., `[!note] ✏️` -> `[!NOTE]`), ready to paste and render directly in **Obsidian, GitHub, Typora**, and other GFM / Callout-compatible Markdown editors *(note: GitHub Alerts only support titleless `NOTE`/`TIP`/`IMPORTANT`/`WARNING`/`CAUTION`, while custom titles render directly in Obsidian and other full Callout editors)*.
 
 | Callout (Daylight Theme) | Blockquote (Midnight Theme) |
 | :---: | :---: |
@@ -95,14 +95,14 @@ Suppose you store a reusable workflow prompt inside a SiYuan Callout:
 请帮我梳理上述规范里的核心改动点。
 ```
 
-> Need to preserve the outer `> [!NOTE]` and `> ` quote formatting (e.g., for GitHub Issues or Callout-compatible editors)? Hold **`Alt + Click`** to keep them intact.
+> **Want to preserve the container layout across Markdown tools?** Hold **`Alt + Click`** to copy clean, standard `> [!NOTE]` / `> ` syntax (without `{: id="..."}` attributes or redundant default icons like `💡`/`✏️`)—ready to paste and render directly in **Obsidian, GitHub, Typora**, and other GFM / Callout-compatible editors *(GitHub Alerts require omitting custom titles after `[!TYPE]`, whereas Obsidian renders custom titles directly)*.
 
 ### Built-in Cleaning Rules
 
 - **Auto-unwrap Callout & Blockquote containers**: Strips the outermost `[!TYPE]` header line and one layer of outer `> ` prefix, compacting redundant blank lines after headings inside the block while keeping nested quotes and code blocks intact.
 - **Strip SiYuan IAL attributes & zero-width characters**: Removes `{: id="..." updated="..."}` block/inline attributes and invisible characters without touching content inside code fences or inline code.
 - **Convert block references & embeds to readable text**: Turns `((block-id "anchor"))` into plain anchor text and expands block embeds to their actual content so no dead SiYuan IDs leak out.
-- **Tidy preserved wrappers**: When copying full documents, sections, or keeping Callout wrappers via `Alt + Click`, redundant default icons added by SiYuan export (e.g., `[!note] ✏️` -> `[!NOTE]`) are normalized while custom titles and emojis remain intact.
+- **Tidy preserved wrappers (Obsidian / GitHub / Typora ready)**: When copying full documents, sections, or keeping Callout/Blockquote wrappers via `Alt + Click`, redundant default icons added by SiYuan export (e.g., `[!note] ✏️` -> `[!NOTE]`) and IAL attributes are stripped while custom titles and emojis remain intact—producing clean GFM / Callout syntax that renders directly on paste.
 - **Whitespace & Frontmatter normalization**: Omits YAML Frontmatter by default, normalizes line endings, and collapses excess blank lines.
 
 ---
@@ -115,7 +115,7 @@ One simple rule: **Default click grabs clean inner content; `Alt + Click` includ
 | :--- | :--- | :--- |
 | **Document** | Body only (without `# Document Title`) | `# Document Title` + full body |
 | **Section** | Section body only (without current heading) | Current heading + all section content |
-| **Block (Callout / Blockquote)** | Unwrapped inner Markdown | Preserves outer `> [!TYPE]` & `> ` syntax |
+| **Block (Callout / Blockquote)** | Unwrapped inner Markdown | Preserves clean `> [!TYPE]` & `> ` syntax (renders directly in Obsidian / GitHub / Typora) |
 
 ---
 
